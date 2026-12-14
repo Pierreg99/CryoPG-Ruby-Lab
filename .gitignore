@@ -1,0 +1,9 @@
+/.bundle/
+/vendor/bundle/
+/pkg/
+/coverage/
+*.gem
+.env
+*.sqlite3
+/log/
+/tmp/

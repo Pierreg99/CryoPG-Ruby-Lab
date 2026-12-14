@@ -1,0 +1,67 @@
+# Ruby Engineering Masterclass — DE
+
+Lernpfad: Lies das Modul, führe die Beispiele aus, ändere eine Eingabe und ergänze einen Test. Externe Dienste sind optional.
+
+## 1. Ruby Core
+
+Quellcode: [core](../../lib/cryopg/core.rb). Übung: Ergänze einen positiven und einen negativen Test; dokumentiere erwartetes und tatsächliches Ergebnis.
+
+## 2. Webentwicklung
+
+Quellcode: [web](../../lib/cryopg/web.rb). Übung: Ergänze einen positiven und einen negativen Test; dokumentiere erwartetes und tatsächliches Ergebnis.
+
+## 3. API Engineering
+
+Quellcode: [api](../../lib/cryopg/api.rb). Übung: Ergänze einen positiven und einen negativen Test; dokumentiere erwartetes und tatsächliches Ergebnis.
+
+## 4. Automatisierung
+
+Quellcode: [automation](../../lib/cryopg/automation.rb). Übung: Ergänze einen positiven und einen negativen Test; dokumentiere erwartetes und tatsächliches Ergebnis.
+
+## 5. KI und Bots
+
+Quellcode: [agents](../../lib/cryopg/agents.rb). Übung: Ergänze einen positiven und einen negativen Test; dokumentiere erwartetes und tatsächliches Ergebnis.
+
+## 6. Daten
+
+Quellcode: [data](../../lib/cryopg/data.rb). Übung: Ergänze einen positiven und einen negativen Test; dokumentiere erwartetes und tatsächliches Ergebnis.
+
+## 7. Gem-Entwicklung
+
+Quellcode: [version](../../lib/cryopg/version.rb). Übung: Ergänze einen positiven und einen negativen Test; dokumentiere erwartetes und tatsächliches Ergebnis.
+
+## 8. Sicherheit
+
+Quellcode: [security](../../lib/cryopg/security.rb). Übung: Ergänze einen positiven und einen negativen Test; dokumentiere erwartetes und tatsächliches Ergebnis.
+
+## 9. Leistung
+
+Quellcode: [performance](../../lib/cryopg/performance.rb). Übung: Ergänze einen positiven und einen negativen Test; dokumentiere erwartetes und tatsächliches Ergebnis.
+
+## 10. Tests
+
+Quellcode: [testing](../../lib/cryopg/testing.rb). Übung: Ergänze einen positiven und einen negativen Test; dokumentiere erwartetes und tatsächliches Ergebnis.
+
+## 11. DevOps
+
+Quellcode: [ops](../../lib/cryopg/ops.rb). Übung: Ergänze einen positiven und einen negativen Test; dokumentiere erwartetes und tatsächliches Ergebnis.
+
+## 12. Kreativtechnik
+
+Quellcode: [creative](../../lib/cryopg/creative.rb). Übung: Ergänze einen positiven und einen negativen Test; dokumentiere erwartetes und tatsächliches Ergebnis.
+
+## Praxis
+
+```sh
+ruby exe/cryo-ruby health
+ruby exe/cryo-ruby stats 1 2 3
+ruby apps/discord-bot/main.rb
+ruby apps/ai-agents/main.rb
+ruby examples/data.rb
+ruby examples/creative.rb
+ruby benchmarks/core.rb
+bundle exec rake test
+bundle exec rspec
+```
+
+[100 phases](../ROADMAP.md)
