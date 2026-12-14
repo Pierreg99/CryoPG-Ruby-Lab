@@ -65,3 +65,20 @@ bundle exec rspec
 ```
 
 [100 phases](../ROADMAP.md)
+
+## Advanced laboratory / Fortgeschrittenes Labor
+
+These exercises include concrete acceptance criteria.
+
+| Lab | Exercise | Acceptance |
+|---|---|---|
+| [Ruby features](../../examples/advanced.rb) | Run refinements, pattern matching and threads | Ruby Lab → ruby-lab; [1,4,9,16,25] |
+| [Scheduling](../../lib/cryopg/jobs.rb) | Test due jobs and retries | No duplicate execution for a completed key |
+| [LLM](../../lib/cryopg/llm.rb) | Inject mock transport; reject malformed response | No network request in tests |
+| [Active Record](../../examples/active_record.rb) | Run an in-memory database | One persisted task |
+
+```sh
+ruby examples/advanced.rb
+ruby -Ilib test/advanced_test.rb
+bundle exec ruby examples/active_record.rb
+```

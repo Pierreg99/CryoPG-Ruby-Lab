@@ -31,8 +31,11 @@ ruby apps/discord-bot/main.rb
 ruby apps/ai-agents/main.rb
 ```
 
-Die Rails- und Sinatra-Demos benötigen Bundler. Discord ist standardmäßig offline; der KI-Planer ist deterministisch. Keine produktive Freigabe.
+Die Rails- und Sinatra-Demos benötigen Bundler. Discord ist standardmäßig offline; der KI-Planer ist standardmäßig deterministisch. Keine produktive Freigabe.
 
 [Masterclass DE](docs/de/masterclass.md) · [100 phases](docs/ROADMAP.md) · [Agent profiles](agents/README.md) · [CI](.github/workflows/ci.yml)
 
 Status: Quellcode vorhanden; Tests und externe Integrationen erst nach nachgewiesener Ausführung als erfolgreich markieren.
+
+## Advanced labs
+[Language features](examples/advanced.rb) · [Job scheduling](lib/cryopg/jobs.rb) · [Optional LLM adapter](lib/cryopg/llm.rb) · [Active Record](examples/active_record.rb)

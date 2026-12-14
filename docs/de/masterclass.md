@@ -65,3 +65,20 @@ bundle exec rspec
 ```
 
 [100 phases](../ROADMAP.md)
+
+## Advanced laboratory / Fortgeschrittenes Labor
+
+Die folgenden Übungen enthalten konkrete Abnahmekriterien.
+
+| Lab | Aufgabe | Abnahme |
+|---|---|---|
+| [Ruby features](../../examples/advanced.rb) | Refinements, Pattern Matching und Threads ausführen | Ruby Lab → ruby-lab; [1,4,9,16,25] |
+| [Scheduling](../../lib/cryopg/jobs.rb) | Fällige Jobs und Wiederholungen testen | No duplicate execution for a completed key |
+| [LLM](../../lib/cryopg/llm.rb) | Mock-Transport einsetzen; ungültige Antworten ablehnen | No network request in tests |
+| [Active Record](../../examples/active_record.rb) | In-Memory-Datenbank starten | One persisted task |
+
+```sh
+ruby examples/advanced.rb
+ruby -Ilib test/advanced_test.rb
+bundle exec ruby examples/active_record.rb
+```

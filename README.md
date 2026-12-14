@@ -31,8 +31,11 @@ ruby apps/discord-bot/main.rb
 ruby apps/ai-agents/main.rb
 ```
 
-Rails and Sinatra demos require Bundler. Discord defaults to offline; the agent planner is deterministic. Not approved for production.
+Rails and Sinatra demos require Bundler. Discord defaults to offline; the agent planner defaults to deterministic offline mode. Not approved for production.
 
 [Masterclass EN](docs/en/masterclass.md) · [100 phases](docs/ROADMAP.md) · [Agent profiles](agents/README.md) · [CI](.github/workflows/ci.yml)
 
 Status: source present; mark tests and external integrations successful only after observed execution.
+
+## Advanced labs
+[Language features](examples/advanced.rb) · [Job scheduling](lib/cryopg/jobs.rb) · [Optional LLM adapter](lib/cryopg/llm.rb) · [Active Record](examples/active_record.rb)

@@ -15,14 +15,14 @@ Implemented means source artifact exists, not that tests passed. Planned means n
 | 009 | CLI stats | SOURCE PRESENT / NOT RUN | [artifact](../exe/cryo-ruby) — Run CLI stats 1 2 3. |
 | 010 | Core acceptance | SOURCE PRESENT / NOT RUN | [artifact](../test/core_test.rb) — Run core tests. |
 | 011 | Advanced Ruby: Blocks and lambdas | SOURCE PRESENT / NOT RUN | [artifact](../lib/cryopg/automation.rb) — Inspect referenced artifact and execute relevant acceptance test. |
-| 012 | Advanced Ruby: Enumerators | PLANNED | Implement the feature and add a reproducible acceptance test. |
-| 013 | Advanced Ruby: Pattern matching | PLANNED | Implement the feature and add a reproducible acceptance test. |
-| 014 | Advanced Ruby: Refinements | PLANNED | Implement the feature and add a reproducible acceptance test. |
-| 015 | Advanced Ruby: Metaprogramming | PLANNED | Implement the feature and add a reproducible acceptance test. |
+| 012 | Advanced Ruby: Enumerators | SOURCE PRESENT / NOT RUN | [artifact](../lib/cryopg/advanced.rb) — Execute relevant acceptance test. |
+| 013 | Advanced Ruby: Pattern matching | SOURCE PRESENT / NOT RUN | [artifact](../lib/cryopg/advanced.rb) — Execute relevant acceptance test. |
+| 014 | Advanced Ruby: Refinements | SOURCE PRESENT / NOT RUN | [artifact](../lib/cryopg/advanced.rb) — Execute relevant acceptance test. |
+| 015 | Advanced Ruby: Metaprogramming | SOURCE PRESENT / NOT RUN | [artifact](../lib/cryopg/advanced.rb) — Execute relevant acceptance test. |
 | 016 | Advanced Ruby: Immutable objects | SOURCE PRESENT / NOT RUN | [artifact](../lib/cryopg/creative.rb) — Inspect referenced artifact and execute relevant acceptance test. |
 | 017 | Advanced Ruby: Error design | SOURCE PRESENT / NOT RUN | [artifact](../lib/cryopg/automation.rb) — Inspect referenced artifact and execute relevant acceptance test. |
 | 018 | Advanced Ruby: Dependency injection | SOURCE PRESENT / NOT RUN | [artifact](../lib/cryopg/agents.rb) — Inspect referenced artifact and execute relevant acceptance test. |
-| 019 | Advanced Ruby: Concurrency | PLANNED | Implement the feature and add a reproducible acceptance test. |
+| 019 | Advanced Ruby: Concurrency | SOURCE PRESENT / NOT RUN | [artifact](../lib/cryopg/advanced.rb) — Execute relevant acceptance test. |
 | 020 | Advanced Ruby: Advanced review | PLANNED | Implement the feature and add a reproducible acceptance test. |
 | 021 | Web: Rack contract | SOURCE PRESENT / NOT RUN | [artifact](../test/web_smoke.rb) — Inspect referenced artifact and execute relevant acceptance test. |
 | 022 | Web: Rails health | SOURCE PRESENT / NOT RUN | [artifact](../apps/rails/config.ru) — Inspect referenced artifact and execute relevant acceptance test. |
@@ -30,7 +30,7 @@ Implemented means source artifact exists, not that tests passed. Planned means n
 | 024 | Web: Escaped HTML | SOURCE PRESENT / NOT RUN | [artifact](../lib/cryopg/web.rb) — Inspect referenced artifact and execute relevant acceptance test. |
 | 025 | Web: Routing | SOURCE PRESENT / NOT RUN | [artifact](../apps/rails/config.ru) — Inspect referenced artifact and execute relevant acceptance test. |
 | 026 | Web: Controllers | SOURCE PRESENT / NOT RUN | [artifact](../apps/rails/config.ru) — Inspect referenced artifact and execute relevant acceptance test. |
-| 027 | Web: Active Record | PLANNED | Implement the feature and add a reproducible acceptance test. |
+| 027 | Web: Active Record | SOURCE PRESENT / NOT RUN | [artifact](../examples/active_record.rb) — Execute relevant acceptance test. |
 | 028 | Web: Hotwire | PLANNED | Implement the feature and add a reproducible acceptance test. |
 | 029 | Web: Hanami comparison | PLANNED | Implement the feature and add a reproducible acceptance test. |
 | 030 | Web: Web review | PLANNED | Implement the feature and add a reproducible acceptance test. |
@@ -51,7 +51,7 @@ Implemented means source artifact exists, not that tests passed. Planned means n
 | 045 | Agents/bots: Discord live adapter | SOURCE PRESENT / NOT RUN | [artifact](../apps/discord-bot/main.rb) — Inspect referenced artifact and execute relevant acceptance test. |
 | 046 | Agents/bots: Token configuration | SOURCE PRESENT / NOT RUN | [artifact](../apps/discord-bot/main.rb) — Inspect referenced artifact and execute relevant acceptance test. |
 | 047 | Agents/bots: Human approval | SOURCE PRESENT / NOT RUN | [artifact](../AGENTS.md) — Inspect referenced artifact and execute relevant acceptance test. |
-| 048 | Agents/bots: LLM provider adapter | PLANNED | Implement the feature and add a reproducible acceptance test. |
+| 048 | Agents/bots: LLM provider adapter | SOURCE PRESENT / NOT RUN | [artifact](../lib/cryopg/llm.rb) — Execute relevant acceptance test. |
 | 049 | Agents/bots: Rate limiting | PLANNED | Implement the feature and add a reproducible acceptance test. |
 | 050 | Agents/bots: Agent review | PLANNED | Implement the feature and add a reproducible acceptance test. |
 | 051 | Automation: Task pipeline | SOURCE PRESENT / NOT RUN | [artifact](../lib/cryopg/automation.rb) — Inspect referenced artifact and execute relevant acceptance test. |
@@ -60,16 +60,16 @@ Implemented means source artifact exists, not that tests passed. Planned means n
 | 054 | Automation: CLI bot | SOURCE PRESENT / NOT RUN | [artifact](../exe/cryo-ruby) — Inspect referenced artifact and execute relevant acceptance test. |
 | 055 | Automation: Rake tasks | SOURCE PRESENT / NOT RUN | [artifact](../Rakefile) — Inspect referenced artifact and execute relevant acceptance test. |
 | 056 | Automation: Thor comparison | PLANNED | Implement the feature and add a reproducible acceptance test. |
-| 057 | Automation: Job scheduling | PLANNED | Implement the feature and add a reproducible acceptance test. |
-| 058 | Automation: Retry policies | PLANNED | Implement the feature and add a reproducible acceptance test. |
-| 059 | Automation: Idempotency | PLANNED | Implement the feature and add a reproducible acceptance test. |
+| 057 | Automation: Job scheduling | SOURCE PRESENT / NOT RUN | [artifact](../lib/cryopg/jobs.rb) — Execute relevant acceptance test. |
+| 058 | Automation: Retry policies | SOURCE PRESENT / NOT RUN | [artifact](../lib/cryopg/jobs.rb) — Execute relevant acceptance test. |
+| 059 | Automation: Idempotency | SOURCE PRESENT / NOT RUN | [artifact](../lib/cryopg/jobs.rb) — Execute relevant acceptance test. |
 | 060 | Automation: Automation review | PLANNED | Implement the feature and add a reproducible acceptance test. |
 | 061 | Gem SDK: Gem metadata | SOURCE PRESENT / NOT RUN | [artifact](../cryopg-ruby-lab.gemspec) — Inspect referenced artifact and execute relevant acceptance test. |
 | 062 | Gem SDK: Version constant | SOURCE PRESENT / NOT RUN | [artifact](../lib/cryopg/version.rb) — Inspect referenced artifact and execute relevant acceptance test. |
 | 063 | Gem SDK: Executable packaging | SOURCE PRESENT / NOT RUN | [artifact](../cryopg-ruby-lab.gemspec) — Inspect referenced artifact and execute relevant acceptance test. |
 | 064 | Gem SDK: Build gem | SOURCE PRESENT / NOT RUN | [artifact](../.github/workflows/ci.yml) — Inspect referenced artifact and execute relevant acceptance test. |
 | 065 | Gem SDK: Artifact workflow | SOURCE PRESENT / NOT RUN | [artifact](../.github/workflows/package.yml) — Inspect referenced artifact and execute relevant acceptance test. |
-| 066 | Gem SDK: Install smoke test | PLANNED | Implement the feature and add a reproducible acceptance test. |
+| 066 | Gem SDK: Install smoke test | SOURCE PRESENT / NOT RUN | [artifact](../.github/workflows/ci.yml) — Execute relevant acceptance test. |
 | 067 | Gem SDK: API compatibility | PLANNED | Implement the feature and add a reproducible acceptance test. |
 | 068 | Gem SDK: License decision | PLANNED | Implement the feature and add a reproducible acceptance test. |
 | 069 | Gem SDK: Release signing | PLANNED | Implement the feature and add a reproducible acceptance test. |

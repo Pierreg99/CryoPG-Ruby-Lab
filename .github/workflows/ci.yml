@@ -18,10 +18,13 @@ jobs:
           ruby-version: ${{ matrix.ruby }}
       - run: gem install minitest -v '~> 5.25' --no-document
       - run: ruby -Ilib test/core_test.rb
+      - run: ruby -Ilib test/advanced_test.rb
       - run: ruby exe/cryo-ruby health
       - run: ruby apps/discord-bot/main.rb
       - run: ruby apps/ai-agents/main.rb
       - run: gem build cryopg-ruby-lab.gemspec
+      - run: gem install --local cryopg-ruby-lab-0.1.0.gem --no-document
+      - run: cryo-ruby health
   integration:
     runs-on: ubuntu-latest
     steps:
@@ -35,6 +38,7 @@ jobs:
       - run: bundle exec ruby test/web_smoke.rb apps/rails/config.ru
       - run: bundle exec ruby test/web_smoke.rb apps/sinatra/config.ru
       - run: bundle exec ruby examples/sqlite.rb
+      - run: bundle exec ruby examples/active_record.rb
       - run: bundle exec bundle-audit check --update
       - run: docker build -t cryopg-ruby-lab .
       - run: docker run --rm cryopg-ruby-lab
