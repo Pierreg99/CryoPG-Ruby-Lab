@@ -7,3 +7,11 @@
 *.sqlite3
 /log/
 /tmp/
+
+coverage.json
+benchmark.json
+staging.log
+staging-health.json
+*.gem.sig
+*.gem.pub
+*.gem.sha256

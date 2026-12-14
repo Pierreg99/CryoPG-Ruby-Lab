@@ -10,4 +10,5 @@ Gem::Specification.new do |s|
   s.bindir = "exe"
   s.executables = ["cryo-ruby"]
   s.require_paths = ["lib"]
+  s.add_dependency "csv", ">= 3.2", "< 4"
 end

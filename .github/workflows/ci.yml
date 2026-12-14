@@ -1,12 +1,15 @@
 name: Ruby Lab CI
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   core:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         ruby: ['3.3', '3.4']
@@ -17,8 +20,10 @@ jobs:
         with:
           ruby-version: ${{ matrix.ruby }}
       - run: gem install minitest -v '~> 5.25' --no-document
+      - run: gem install csv --no-document
       - run: ruby -Ilib test/core_test.rb
       - run: ruby -Ilib test/advanced_test.rb
+      - run: ruby -Ilib test/final_test.rb
       - run: ruby exe/cryo-ruby health
       - run: ruby apps/discord-bot/main.rb
       - run: ruby apps/ai-agents/main.rb
@@ -27,6 +32,8 @@ jobs:
       - run: cryo-ruby health
   integration:
     runs-on: ubuntu-latest
+    env:
+      BUNDLE_FROZEN: 'true'
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
@@ -39,9 +46,42 @@ jobs:
       - run: bundle exec ruby test/web_smoke.rb apps/sinatra/config.ru
       - run: bundle exec ruby examples/sqlite.rb
       - run: bundle exec ruby examples/active_record.rb
-      - run: bundle exec bundle-audit check --update
+      - name: Resolved lockfile
+        run: cat Gemfile.lock
+      - run: bundle exec ruby test/integration_contract.rb
+      - run: bundle exec ruby test/channel_contract.rb
+      - run: bundle exec ruby apps/cli/thor.rb health
+      - run: bundle exec ruby scripts/coverage.rb
+      - run: bundle exec ruby benchmarks/baseline.rb > benchmark.json
+      - run: bundle exec ruby scripts/rollback_drill.rb
+      - run: bash scripts/staging.sh
+      - run: gem build cryopg-ruby-lab.gemspec
+      - run: ruby scripts/sign_package.rb cryopg-ruby-lab-0.1.0.gem
       - run: docker build -t cryopg-ruby-lab .
       - run: docker run --rm cryopg-ruby-lab
+      - name: Dependency audit
+        if: always()
+        run: bundle exec bundle-audit check --update
+      - name: Rails static security scan
+        if: always()
+        run: |
+          cp Gemfile.lock apps/rails/Gemfile.lock
+          trap 'rm -f apps/rails/Gemfile.lock' EXIT
+          bundle exec brakeman -p apps/rails --no-pager -q
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engineering-evidence
+          path: |
+            Gemfile.lock
+            coverage.json
+            benchmark.json
+            staging*.json
+            staging.log
+            *.gem
+            *.gem.sig
+            *.gem.pub
+            *.gem.sha256
   docs:
     runs-on: ubuntu-latest
     steps:
