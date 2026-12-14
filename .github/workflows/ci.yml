@@ -32,6 +32,8 @@ jobs:
       - run: cryo-ruby health
   integration:
     runs-on: ubuntu-latest
+    env:
+      BUNDLE_FROZEN: 'true'
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
@@ -62,7 +64,10 @@ jobs:
         run: bundle exec bundle-audit check --update
       - name: Rails static security scan
         if: always()
-        run: bundle exec brakeman -p apps/rails --no-pager -q
+        run: |
+          cp Gemfile.lock apps/rails/Gemfile.lock
+          trap 'rm -f apps/rails/Gemfile.lock' EXIT
+          bundle exec brakeman -p apps/rails --no-pager -q
       - uses: actions/upload-artifact@v4
         if: always()
         with:

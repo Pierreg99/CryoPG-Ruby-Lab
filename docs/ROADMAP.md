@@ -91,7 +91,7 @@ Implemented means source artifact exists, not that tests passed. Planned means n
 | 085 | Operations: Windows CI | SOURCE PRESENT / NOT RUN | [artifact](../.github/workflows/ci.yml) — Inspect referenced artifact and execute relevant acceptance test. |
 | 086 | Operations: macOS CI | SOURCE PRESENT / NOT RUN | [artifact](../.github/workflows/ci.yml) — Inspect referenced artifact and execute relevant acceptance test. |
 | 087 | Operations: Dependency audit | SOURCE PRESENT / NOT RUN | [artifact](../.github/workflows/ci.yml) — Inspect referenced artifact and execute relevant acceptance test. |
-| 088 | Operations: Lockfile | GATE PENDING | [artifact](../.github/workflows/ci.yml) — Generate and inspect resolver lockfile; commit pending. |
+| 088 | Operations: Lockfile | SOURCE PRESENT / NOT RUN | [artifact](../Gemfile.lock) — Resolver output from CI run 49394444304; frozen install must pass. |
 | 089 | Operations: Deploy staging | SOURCE PRESENT / NOT RUN | [artifact](../scripts/staging.sh) — Loopback staging only. |
 | 090 | Operations: Rollback drill | SOURCE PRESENT / NOT RUN | [artifact](../scripts/rollback_drill.rb) — Verify local rollback. |
 | 091 | Delivery: README cockpit | SOURCE PRESENT / NOT RUN | [artifact](../README.md) — Inspect referenced artifact and execute relevant acceptance test. |

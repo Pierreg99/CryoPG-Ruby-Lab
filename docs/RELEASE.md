@@ -7,3 +7,6 @@
 - Release approval: require exact HEAD, successful checks, no known critical advisories, owner license choice and review. Do not equate a green CI run with publication approval.
 - Live Discord/LLM: explicit authorization, tokens kept outside repository; no live calls in CI.
 DE: Keine externe Veröffentlichung, keine neue Lizenzvergabe und keine Produktivfreigabe ohne Eigentümerentscheidung. Lokale Signatur und Staging sind Übungen.
+
+## Dependency lock evidence
+Gemfile.lock was resolved by GitHub Actions run 49394444304, job 152027110015, from commit cb7bda127a76f0f9be352d0544e0cabe2ba3bf7d. The audit reported no vulnerabilities. The next run uses frozen mode. This is not a permanent guarantee against future advisories.
