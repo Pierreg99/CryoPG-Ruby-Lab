@@ -39,3 +39,6 @@ Status: Quellcode vorhanden; Tests und externe Integrationen erst nach nachgewie
 
 ## Advanced labs
 [Language features](examples/advanced.rb) · [Job scheduling](lib/cryopg/jobs.rb) · [Optional LLM adapter](lib/cryopg/llm.rb) · [Active Record](examples/active_record.rb)
+
+## Release & verification / Freigabe und Prüfung
+[Frameworks](docs/FRAMEWORKS.md) · [Review checklist](docs/REVIEW.md) · [Release gates](docs/RELEASE.md) · [GraphQL](apps/graphql/config.ru) · [CI](.github/workflows/ci.yml)

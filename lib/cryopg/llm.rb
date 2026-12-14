@@ -1,16 +1,19 @@
 require "net/http"
 require "json"
 require "uri"
+require_relative "rate_limit"
 module CryoPG
   module LLM
     class OpenAIProvider
       ENDPOINT = URI("https://api.openai.com/v1/chat/completions").freeze
-      def initialize(api_key:, model:, transport: nil)
+      def initialize(api_key:, model:, transport: nil, limiter: RateLimit.new(limit: 5, window: 60))
         raise ArgumentError, "key and model required" if api_key.to_s.empty? || model.to_s.empty?
         @key, @model = api_key, model
         @transport = transport || method(:request)
+        @limiter = limiter
       end
       def call(goal)
+        raise IOError, "local request limit exceeded" unless @limiter.allow?
         payload = { model: @model, messages: [
           { role: "system", content: "Return a JSON object with a steps array of at most 5 short strings. Plan only; do not perform actions." },
           { role: "user", content: goal }
