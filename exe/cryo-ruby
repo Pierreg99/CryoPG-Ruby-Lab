@@ -1,0 +1,12 @@
+#!/usr/bin/env ruby
+require "json"
+require_relative "../lib/cryopg"
+case ARGV.shift
+when "health" then puts JSON.pretty_generate(CryoPG::API.health)
+when "stats" then puts JSON.pretty_generate(CryoPG::Core.summarize(ARGV.map { |n| Float(n) }))
+when "plan" then puts JSON.pretty_generate(CryoPG::Agents::Planner.new.plan(ARGV.join(" ")))
+when "bot" then puts CryoPG::Bot.reply(ARGV.join(" ")) || "Unknown command"
+else
+  warn "Usage: cryo-ruby health | stats NUMBERS | plan GOAL | bot COMMAND"
+  exit 1
+end

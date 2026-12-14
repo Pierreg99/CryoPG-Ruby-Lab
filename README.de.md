@@ -1,0 +1,41 @@
+![CryoPG Ruby Lab](assets/icons/banner.svg)
+
+# CryoPG Ruby Lab
+
+Ruby-Engineering-Labor mit 12 Bereichen, ausführbaren Demos und einem 100-Phasen-Plan.
+
+[![Quick Start](assets/icons/start.svg)](docs/QUICKSTART.md) [![Masterclass](assets/icons/masterclass.svg)](docs/en/masterclass.md) [![100 Phases](assets/icons/roadmap.svg)](docs/ROADMAP.md) [![AI Agents](assets/icons/agents.svg)](agents/README.md) [![Security](assets/icons/security.svg)](SECURITY.md) [![Deutsch](assets/icons/german.svg)](README.de.md)
+
+[English](README.md) · [Deutsch](README.de.md)
+
+## Engineering-Bereiche
+
+- [Ruby Core](lib/cryopg/core.rb)
+- [Webentwicklung](lib/cryopg/web.rb)
+- [API Engineering](lib/cryopg/api.rb)
+- [Automatisierung](lib/cryopg/automation.rb)
+- [KI und Bots](lib/cryopg/agents.rb)
+- [Daten](lib/cryopg/data.rb)
+- [Gem-Entwicklung](lib/cryopg/version.rb)
+- [Sicherheit](lib/cryopg/security.rb)
+- [Leistung](lib/cryopg/performance.rb)
+- [Tests](lib/cryopg/testing.rb)
+- [DevOps](lib/cryopg/ops.rb)
+- [Kreativtechnik](lib/cryopg/creative.rb)
+
+## Starten
+```sh
+ruby exe/cryo-ruby health
+ruby exe/cryo-ruby stats 1 2 3
+ruby apps/discord-bot/main.rb
+ruby apps/ai-agents/main.rb
+```
+
+Die Rails- und Sinatra-Demos benötigen Bundler. Discord ist standardmäßig offline; der KI-Planer ist standardmäßig deterministisch. Keine produktive Freigabe.
+
+[Masterclass DE](docs/de/masterclass.md) · [100 phases](docs/ROADMAP.md) · [Agent profiles](agents/README.md) · [CI](.github/workflows/ci.yml)
+
+Status: Quellcode vorhanden; Tests und externe Integrationen erst nach nachgewiesener Ausführung als erfolgreich markieren.
+
+## Advanced labs
+[Language features](examples/advanced.rb) · [Job scheduling](lib/cryopg/jobs.rb) · [Optional LLM adapter](lib/cryopg/llm.rb) · [Active Record](examples/active_record.rb)
