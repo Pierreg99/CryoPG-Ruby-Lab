@@ -71,3 +71,5 @@ ruby exe/cryo-software tasks list
 
 ## Software Suite V3 — 50 Ruby programs
 [50-tool catalogue / Katalog](docs/SOFTWARE-V3.md) · [Plugin SDK](lib/cryopg/software/plugin_sdk.rb) · [Automation Studio](software/workflow.rb)
+
+[Desktop and Web dashboard](docs/SOFTWARE-V3.md) · [Windows / Linux / macOS installers](docs/INSTALLERS-V3.md)

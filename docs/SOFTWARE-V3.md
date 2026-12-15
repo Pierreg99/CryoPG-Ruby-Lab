@@ -44,3 +44,6 @@ DE: Lokale Daten bleiben unverschlüsselt. Migration mit Transaktion, unbekannte
 ruby -Ilib test/software_v3_test.rb
 bundle exec ruby test/sqlite_v3_contract.rb
 ```
+
+## Individual GUI modules / Einzelansichten
+[GUI registry](../lib/cryopg/software/gui.rb) provides 50 tool-specific action/field schemas. Desktop launcher supports --tool ID; dashboard renders separate tool routes, labeled fields and multiline inputs for browser-allowed tools. Local filesystem and secret/system utilities remain desktop/CLI only. The GUI uses reusable widgets, not 50 unrelated graphical engines. [Installers](INSTALLERS-V3.md)
