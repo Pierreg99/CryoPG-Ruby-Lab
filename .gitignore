@@ -15,3 +15,5 @@ staging-health.json
 *.gem.sig
 *.gem.pub
 *.gem.sha256
+
+/local-data/

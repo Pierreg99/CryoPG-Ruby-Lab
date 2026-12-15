@@ -1,8 +1,14 @@
 module CryoPG
   module Core
     def self.summarize(values)
-      raise ArgumentError, "numeric values required" unless values.all? { |v| v.is_a?(Numeric) }
-      { count: values.size, sum: values.sum, mean: values.empty? ? nil : values.sum.fdiv(values.size) }
+      count = 0
+      sum = 0
+      values.each do |value|
+        raise ArgumentError, "numeric values required" unless value.is_a?(Numeric)
+        count += 1
+        sum += value
+      end
+      { count: count, sum: sum, mean: count.zero? ? nil : sum.fdiv(count) }
     end
   end
 end
