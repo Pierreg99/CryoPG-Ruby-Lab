@@ -24,3 +24,8 @@ Compiler is a diagnostic frontend to upstream CRuby ISeq, not a new compiler bac
 DE: Quellcode-Overlay statt vollständigem Git-Fork. Unveränderte Ruby-Syntax, eigene native Kennung und C-Funktion. Die bisherige Software-Suite bleibt erhalten. Linux-Build und Tests werden in CI überprüft; andere native Runtime-Plattformen sind geplant. Keine eigene JIT-Optimierung, kein eigener VM-Kern und keine signierte Veröffentlichung behauptet. Keine kostenpflichtigen API-Aufrufe.
 
 [100 phases](OM-ULTRA-ROADMAP.md) · [Software Suite V3](SOFTWARE-V3.md) · [CI](../.github/workflows/om-runtime.yml)
+
+## Wave 02 / Revision 2
+Native byte histogram: `RubyOM.byte_histogram("aba")[97]` returns 2, 256 counters for arbitrary byte strings. SDK fallback supports stock Ruby. `omctl diagnose FILE` emits versioned Prism parser diagnostics with source locations; it does not execute the program. `omctl manifest FILE` and `omctl verify-manifest FILE MANIFEST` verify name, size and digest against caller-trusted metadata, not signatures. Build manifest records upstream/overlay/binary hashes and configure information (not proof of reproducible binaries). Differential tests compare deterministic fixture groups across the patched interpreter, YJIT and stock Ruby. No full language conformance, custom JIT optimization or OS sandbox claim.
+
+DE: Revision 2 ergänzt nativen Byte-Histogramm-Baustein, Build-Provenienz, Parserdiagnosen und Paketmanifest. Differenztests prüfen ausgewählte Sprachsemantik. Kein automatischer Paketdownload, keine Signaturprüfung und keine Veröffentlichung. Die 50 vorhandenen Programme bleiben unverändert.

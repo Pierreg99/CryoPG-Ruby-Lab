@@ -16,6 +16,7 @@ class OMOverlayTest < Minitest::Test
     patched = OMSourcePatch.transform(FIXTURE)
     assert_includes patched, '"ruby-om " RUBY_VERSION'
     assert_includes patched, 'rb_define_singleton_method(om, "byte_stats"'
+    assert_includes patched, 'rb_define_singleton_method(om, "byte_histogram"'
     assert_raises(ArgumentError) { OMSourcePatch.transform(patched) }
     assert_raises(ArgumentError) { OMSourcePatch.transform("unrecognized source") }
   end
@@ -32,6 +33,31 @@ class OMOverlayTest < Minitest::Test
       refute RubyOM::Package.verify(file,"0"*64)[:verified]
       assert_raises(ArgumentError) { RubyOM::Package.verify(file,"bad") }
     end
+  end
+  def test_manifest
+    Dir.mktmpdir do |dir|
+      file = File.join(dir,"fixture")
+      File.write(file,"abc")
+      record = JSON.parse(JSON.generate(RubyOM::Package.manifest(file)))
+      assert RubyOM::Package.verify_manifest(file,record)[:verified]
+      File.write(file,"def")
+      refute RubyOM::Package.verify_manifest(file,record)[:verified]
+      assert_raises(ArgumentError) { RubyOM::Package.verify_manifest(file,{}) }
+    end
+  end
+  def test_histogram_fallback
+    assert_equal 2,RubyOM::Bytes.histogram("aba")[97]
+    assert_equal 3,RubyOM::Bytes.histogram("aba").sum
+    assert_raises(TypeError) { RubyOM::Bytes.histogram(7) }
+  end
+  def test_prism_diagnostics
+    good = RubyOM::Compiler.diagnostics("x = 1")
+    assert good[:success]
+    assert_equal :program_node,good[:ast_type]
+    bad = RubyOM::Compiler.diagnostics("def")
+    refute bad[:success]
+    assert_equal 1,bad[:errors].first[:line]
+    assert_equal "ruby-om-diagnostics-v1",bad[:format]
   end
   def test_policy
     assert_equal ["--yjit"],RubyOM::Policy.flags("jit")

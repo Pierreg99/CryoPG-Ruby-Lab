@@ -35,6 +35,8 @@ cp "$source/COPYING" "$source/BSDL" "$source/LEGAL" "$prefix/share/ruby-om/licen
 ln -s ruby "$prefix/bin/ruby-om"
 cp "$root/runtime/omctl" "$prefix/bin/omctl"
 chmod +x "$prefix/bin/omctl"
-"$runtime" --disable-gems -e 'abort "unpatched runtime" unless RubyOM::PATCH_REVISION == 1'
+"$runtime" --disable-gems -e 'abort "unpatched runtime" unless RubyOM::PATCH_REVISION == 2'
 "$prefix/bin/ruby-om" --version
 "$prefix/bin/omctl" info
+
+"$runtime" "$root/runtime/build_manifest.rb" "$root" "$work"

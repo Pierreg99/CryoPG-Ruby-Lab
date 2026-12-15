@@ -12,43 +12,43 @@ Statuses: SOURCE = implementation or test configured, no completed execution imp
 | 006 | Upstream and build | Native branding and engine ABI compatibility | SOURCE |
 | 007 | Upstream and build | Native byte-statistics primitive | SOURCE |
 | 008 | Upstream and build | Negative source-patch tests | SOURCE |
-| 009 | Upstream and build | Reproducible build manifest | PLANNED |
+| 009 | Upstream and build | Reproducible build manifest | SOURCE |
 | 010 | Upstream and build | Upstream security-update procedure | PLANNED |
-| 011 | Interpreter and language | Upstream parser compatibility | PLANNED |
-| 012 | Interpreter and language | Ruby language conformance fixtures | PLANNED |
+| 011 | Interpreter and language | Upstream parser compatibility | SOURCE |
+| 012 | Interpreter and language | Ruby language conformance fixtures | SOURCE |
 | 013 | Interpreter and language | YARV bytecode compatibility | PLANNED |
-| 014 | Interpreter and language | Exception and backtrace regression | PLANNED |
-| 015 | Interpreter and language | Thread and fiber semantics | PLANNED |
-| 016 | Interpreter and language | Ractor compatibility | PLANNED |
+| 014 | Interpreter and language | Exception and backtrace regression | SOURCE |
+| 015 | Interpreter and language | Thread and fiber semantics | SOURCE |
+| 016 | Interpreter and language | Ractor compatibility | SOURCE |
 | 017 | Interpreter and language | C extension ABI fixtures | PLANNED |
-| 018 | Interpreter and language | Encoding and Unicode regression | PLANNED |
+| 018 | Interpreter and language | Encoding and Unicode regression | SOURCE |
 | 019 | Interpreter and language | Optional language extension RFC | PLANNED |
 | 020 | Interpreter and language | Parser mutation and fuzz regression | PLANNED |
 | 021 | JIT and performance | Build upstream YJIT | SOURCE |
 | 022 | JIT and performance | Observe actual JIT compilation | SOURCE |
-| 023 | JIT and performance | JIT interpreter differential tests | PLANNED |
+| 023 | JIT and performance | JIT interpreter differential tests | SOURCE |
 | 024 | JIT and performance | Performance benchmark baseline | PLANNED |
 | 025 | JIT and performance | Memory and GC measurements | PLANNED |
 | 026 | JIT and performance | CPU feature detection | PLANNED |
-| 027 | JIT and performance | JIT fallback behavior | PLANNED |
+| 027 | JIT and performance | JIT fallback behavior | SOURCE |
 | 028 | JIT and performance | JIT optimization proposal | PLANNED |
 | 029 | JIT and performance | JIT performance regression budget | PLANNED |
 | 030 | JIT and performance | Independent optimization verification | PLANNED |
 | 031 | Compiler | ISeq compiler diagnostics | SOURCE |
 | 032 | Compiler | Syntax error handling | SOURCE |
-| 033 | Compiler | Versioned diagnostic format | PLANNED |
-| 034 | Compiler | Source maps and locations | PLANNED |
+| 033 | Compiler | Versioned diagnostic format | SOURCE |
+| 034 | Compiler | Source maps and locations | SOURCE |
 | 035 | Compiler | Compiler command line | SOURCE |
-| 036 | Compiler | AST inspection | PLANNED |
+| 036 | Compiler | AST inspection | SOURCE |
 | 037 | Compiler | IR research specification | PLANNED |
 | 038 | Compiler | Bytecode verification policy | PLANNED |
 | 039 | Compiler | Cross-version incompatibility tests | PLANNED |
 | 040 | Compiler | Compiler profiling | PLANNED |
 | 041 | Extended standard library | Distribution SDK metadata | SOURCE |
-| 042 | Extended standard library | Native byte utility facade | PLANNED |
+| 042 | Extended standard library | Native byte utility facade | SOURCE |
 | 043 | Extended standard library | Streaming data helpers | PLANNED |
 | 044 | Extended standard library | Filesystem capability contracts | PLANNED |
-| 045 | Extended standard library | Encoding helpers | PLANNED |
+| 045 | Extended standard library | Encoding helpers | SOURCE |
 | 046 | Extended standard library | Structured logging | PLANNED |
 | 047 | Extended standard library | Concurrency helpers | PLANNED |
 | 048 | Extended standard library | Archive tools | PLANNED |
@@ -66,8 +66,8 @@ Statuses: SOURCE = implementation or test configured, no completed execution imp
 | 060 | Security | Independent security review | PLANNED |
 | 061 | Package manager | RubyGems interoperability | SOURCE |
 | 062 | Package manager | Bundler frozen replay | PLANNED |
-| 063 | Package manager | Package identity specification | PLANNED |
-| 064 | Package manager | Local package manifest | PLANNED |
+| 063 | Package manager | Package identity specification | SOURCE |
+| 064 | Package manager | Local package manifest | SOURCE |
 | 065 | Package manager | Signature trust model | PLANNED |
 | 066 | Package manager | Signature verification | PLANNED |
 | 067 | Package manager | Dependency resolver contract | PLANNED |
@@ -106,3 +106,5 @@ Statuses: SOURCE = implementation or test configured, no completed execution imp
 | 100 | Release and governance | Published release with rollback | PLANNED |
 
 Wave 01: bounded source overlay, Linux CRuby/YJIT build, SDK, compiler diagnostics and verification command. No independent parser, VM, custom JIT optimization or certified production sandbox is claimed. Wave 02 prioritizes build results and upstream language conformance, then native platforms.
+
+Wave 02: native histogram, build provenance, language differential fixtures (interpreter / YJIT / stock Ruby), Prism diagnostics with locations, package manifest. 41 phases source/config present; 59 planned. These are bounded fixtures, not complete Ruby conformance or reproducible-build certification. Wave 01 CI evidence: 49446347321, revision 1. Wave 02 acceptance requires its own CI.

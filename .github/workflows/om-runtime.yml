@@ -19,7 +19,7 @@ jobs:
       - run: gem install minitest -v 5.27.0 --no-document
       - run: ruby runtime/test/overlay_test.rb
       - run: ruby -c runtime/omctl.rb
-      - run: bash -n runtime/build.sh runtime/test/compatibility.sh
+      - run: bash -n runtime/build.sh runtime/test/compatibility.sh runtime/test/differential.sh
   native-runtime:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -40,10 +40,15 @@ jobs:
         run: bash runtime/build.sh
       - name: Native and compatibility regression
         run: bash runtime/test/compatibility.sh "$PWD/build/ruby-om/prefix/bin/ruby"
+      - name: Interpreter, YJIT and stock Ruby differential
+        run: bash runtime/test/differential.sh "$PWD/build/ruby-om/prefix/bin/ruby" "$PWD/build/ruby-om/differential"
       - name: Verify installed CLI
         run: |
           build/ruby-om/prefix/bin/omctl info
           build/ruby-om/prefix/bin/omctl compile runtime/test/yjit_contract.rb > build/ruby-om/compile.json
+          build/ruby-om/prefix/bin/omctl diagnose runtime/test/yjit_contract.rb > build/ruby-om/diagnostics.json
+          build/ruby-om/prefix/bin/omctl manifest build/ruby-om/upstream.tar.gz > build/ruby-om/package-manifest.json
+          build/ruby-om/prefix/bin/omctl verify-manifest build/ruby-om/upstream.tar.gz build/ruby-om/package-manifest.json
           build/ruby-om/prefix/bin/omctl verify build/ruby-om/upstream.tar.gz d0d3bf3dd8c224a3c3b7ecd816a0f1b2cbcf4f87b5afcbdbe91d3fef177f351a
       - uses: actions/upload-artifact@v4
         if: always()
@@ -52,4 +57,8 @@ jobs:
           path: |
             build/ruby-om/build.log
             build/ruby-om/compile.json
+            build/ruby-om/diagnostics.json
+            build/ruby-om/build-manifest.json
+            build/ruby-om/package-manifest.json
+            build/ruby-om/differential/*.json
             build/ruby-om/ruby-3.4.13/config.log
