@@ -61,3 +61,8 @@ Acht eigenständige Programme mit lokaler Datenhaltung, JSON-Ausgabe und Tests.
 ruby exe/cryo-software help
 ruby exe/cryo-software tasks list
 ```
+
+## Software Suite V2 — 30 Ruby tools
+[Software catalogue / Programmkatalog](docs/SOFTWARE-V2.md) · [Web Studio](apps/software-studio/config.ru)
+
+22 zusätzliche Programme, davon sechs mit SQLite; bestehende JSON-Daten bleiben unverändert.

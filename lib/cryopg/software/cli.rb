@@ -2,6 +2,7 @@ require "json"
 require "optparse"
 require_relative "catalog"
 require_relative "files"
+require_relative "suite"
 
 module CryoPG
   module Software
@@ -33,6 +34,8 @@ module CryoPG
         parser.order!(args)
         if args.empty? || %w[help --help -h].include?(args.first)
           out.puts HELP
+          out.puts "V2 tools:"
+          Registry::TOOLS.each { |id, meta| out.puts "  #{id} #{meta.fetch('usage')}" unless Registry::LEGACY.include?(id) }
           return 0
         end
         tool, action, *params = args
@@ -42,6 +45,9 @@ module CryoPG
           service = CLASSES.fetch(tool).new(Store.new(File.join(dir, tool + ".json")))
           service.public_send(action, *params)
         else
+          if Registry::TOOLS.key?(tool) && !Registry::LEGACY.include?(tool)
+            Suite.run(tool, action, params, dir)
+          else
           case [tool, action, params.length]
           when ["integrity", "create", 1] then Files.manifest(params[0])
           when ["integrity", "verify", 2] then Files.verify(params[0], JSON.parse(File.read(params[1])))
@@ -49,6 +55,7 @@ module CryoPG
           when ["logs", "report", 1] then Files.log_report(params[0])
           when ["subnet", "inspect", 1] then Files.subnet(params[0])
           else raise ArgumentError, "unknown tool/action or wrong argument count"
+          end
           end
         end
         out.puts JSON.pretty_generate(result)
