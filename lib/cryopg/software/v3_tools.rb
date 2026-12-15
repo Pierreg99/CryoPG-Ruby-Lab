@@ -34,7 +34,7 @@ module CryoPG
               fenced = !fenced
               next
             end
-            m = line.match(/\A(#{1,6})\s+(.+?)\s*$/)
+            m = line.match(/\A([#]{1,6})\s+(.+?)\s*$/)
             {"level"=>m[1].size,"title"=>m[2],"slug"=>slug(m[2])} if m && !fenced
           end
           {"headings"=>rows}

@@ -21,6 +21,8 @@ jobs:
           ruby-version: ${{ matrix.ruby }}
       - run: gem install minitest -v '~> 5.25' --no-document
       - run: gem install csv --no-document
+      - name: Syntax check
+        run: ruby scripts/check_ruby_syntax.rb
       - run: ruby -Ilib test/core_test.rb
       - run: ruby -Ilib test/advanced_test.rb
       - run: ruby -Ilib test/final_test.rb
@@ -118,16 +120,18 @@ jobs:
           ruby-version: '3.3'
       - run: gem install csv --no-document
       - run: ruby scripts/package_suite.rb ${{ matrix.platform }}
+      - run: mkdir extracted-suite
+      - run: tar -xzf dist/cryopg-ruby-suite-v3-${{ matrix.platform }}.tar.gz -C extracted-suite
       - name: Install Linux package
         if: matrix.platform == 'linux'
-        run: sh dist/cryopg-ruby-suite-v3/packaging/install-linux.sh installed-suite
+        run: sh extracted-suite/cryopg-ruby-suite-v3/packaging/install-linux.sh installed-suite
       - name: Install macOS package
         if: matrix.platform == 'macos'
-        run: sh dist/cryopg-ruby-suite-v3/packaging/install-macos.sh installed-suite
+        run: sh extracted-suite/cryopg-ruby-suite-v3/packaging/install-macos.sh installed-suite
       - name: Install Windows package
         if: matrix.platform == 'windows'
         shell: pwsh
-        run: ./dist/cryopg-ruby-suite-v3/packaging/install-windows.ps1 -Prefix installed-suite
+        run: ./extracted-suite/cryopg-ruby-suite-v3/packaging/install-windows.ps1 -Prefix installed-suite
       - run: ruby installed-suite/exe/cryo-software hex encode Ruby
       - run: ruby installed-suite/exe/cryo-software tasks list
         env:
