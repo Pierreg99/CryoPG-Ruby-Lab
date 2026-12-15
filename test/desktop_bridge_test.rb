@@ -9,6 +9,6 @@ class DesktopBridgeTest < Minitest::Test
     input = Base64.strict_encode64("| cat > /tmp/never-run")
     out, err, status = Open3.capture3(RbConfig.ruby, bridge, "textstats", "count", stdin_data: input)
     assert status.success?, err
-    assert_equal 5, JSON.parse(out)["words"]
+    assert_equal 4, JSON.parse(out)["words"]
   end
 end
