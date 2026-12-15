@@ -26,6 +26,7 @@ jobs:
       - run: ruby -Ilib test/final_test.rb
       - run: ruby -Ilib test/software_test.rb
       - run: ruby -Ilib test/software_v2_test.rb
+      - run: ruby -Ilib test/software_v3_test.rb
       - run: ruby -Ilib test/desktop_bridge_test.rb
       - run: ruby exe/cryo-software subnet inspect 192.0.2.0/24
       - run: ruby exe/cryo-ruby health
@@ -56,6 +57,7 @@ jobs:
       - run: bundle exec ruby test/integration_contract.rb
       - run: bundle exec ruby test/channel_contract.rb
       - run: bundle exec ruby test/sqlite_suite_contract.rb
+      - run: bundle exec ruby test/sqlite_v3_contract.rb
       - run: bundle exec ruby test/studio_contract.rb
       - name: Native desktop smoke (Linux Xvfb)
         run: |

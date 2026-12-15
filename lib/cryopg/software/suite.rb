@@ -1,6 +1,7 @@
 require_relative "registry"
 require_relative "toolbox"
 require_relative "sqlite_tools"
+require_relative "v3_tools"
 module CryoPG
   module Software
     module Suite
@@ -18,6 +19,8 @@ module CryoPG
           ensure
             db&.close
           end
+        elsif V3Tools::IDS.include?(tool)
+          V3Tools.run(tool, action, args)
         else
           Toolbox.run(tool, action, args)
         end

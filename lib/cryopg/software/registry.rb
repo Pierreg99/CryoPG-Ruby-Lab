@@ -439,6 +439,289 @@ module CryoPG
                 3
               ]
             }
+          },
+          "hex": {
+            "en": "Hex Codec",
+            "de": "Hex-Kodierung",
+            "usage": "encode TEXT | decode HEX",
+            "web": true,
+            "actions": {
+              "encode": [
+                1
+              ],
+              "decode": [
+                1
+              ]
+            }
+          },
+          "slug": {
+            "en": "Slug Generator",
+            "de": "Slug-Generator",
+            "usage": "make TEXT",
+            "web": true,
+            "actions": {
+              "make": [
+                1
+              ]
+            }
+          },
+          "wordfreq": {
+            "en": "Word Frequency",
+            "de": "Worthäufigkeit",
+            "usage": "count TEXT",
+            "web": true,
+            "actions": {
+              "count": [
+                1
+              ]
+            }
+          },
+          "linefilter": {
+            "en": "Line Filter",
+            "de": "Zeilenfilter",
+            "usage": "match NEEDLE TEXT",
+            "web": true,
+            "actions": {
+              "match": [
+                2
+              ]
+            }
+          },
+          "mdtoc": {
+            "en": "Markdown Contents",
+            "de": "Markdown-Inhaltsverzeichnis",
+            "usage": "extract TEXT",
+            "web": true,
+            "actions": {
+              "extract": [
+                1
+              ]
+            }
+          },
+          "htmlcodec": {
+            "en": "HTML Codec",
+            "de": "HTML-Kodierung",
+            "usage": "escape TEXT | unescape TEXT",
+            "web": true,
+            "actions": {
+              "escape": [
+                1
+              ],
+              "unescape": [
+                1
+              ]
+            }
+          },
+          "timestamp": {
+            "en": "Timestamp Converter",
+            "de": "Zeitstempel",
+            "usage": "fromunix SECONDS | tounix ISO8601",
+            "web": true,
+            "actions": {
+              "fromunix": [
+                1
+              ],
+              "tounix": [
+                1
+              ]
+            }
+          },
+          "datecalc": {
+            "en": "Date Calculator",
+            "de": "Datumsrechner",
+            "usage": "days START END | add DATE DAYS",
+            "web": true,
+            "actions": {
+              "days": [
+                2
+              ],
+              "add": [
+                2
+              ]
+            }
+          },
+          "color": {
+            "en": "Color Converter",
+            "de": "Farbkonverter",
+            "usage": "rgb HEX | hex R G B",
+            "web": true,
+            "actions": {
+              "rgb": [
+                1
+              ],
+              "hex": [
+                3
+              ]
+            }
+          },
+          "statistics": {
+            "en": "Statistics",
+            "de": "Statistik",
+            "usage": "summary NUMBERS",
+            "web": true,
+            "actions": {
+              "summary": [
+                1
+              ]
+            }
+          },
+          "semver": {
+            "en": "Version Comparator",
+            "de": "Versionsvergleich",
+            "usage": "compare VERSION_A VERSION_B",
+            "web": true,
+            "actions": {
+              "compare": [
+                2
+              ]
+            }
+          },
+          "jsonquery": {
+            "en": "JSON Pointer",
+            "de": "JSON-Pointer",
+            "usage": "get JSON POINTER",
+            "web": true,
+            "actions": {
+              "get": [
+                2
+              ]
+            }
+          },
+          "jsonmerge": {
+            "en": "JSON Merge",
+            "de": "JSON-Zusammenführung",
+            "usage": "merge LEFT RIGHT",
+            "web": true,
+            "actions": {
+              "merge": [
+                2
+              ]
+            }
+          },
+          "csvtext": {
+            "en": "CSV Text Converter",
+            "de": "CSV-Textkonverter",
+            "usage": "convert TEXT",
+            "web": true,
+            "actions": {
+              "convert": [
+                1
+              ]
+            }
+          },
+          "projects": {
+            "en": "Project Tracker",
+            "de": "Projektverwaltung",
+            "usage": "add NAME STATUS | list | search QUERY | delete ID",
+            "web": true,
+            "actions": {
+              "add": [
+                2
+              ],
+              "list": [
+                0
+              ],
+              "search": [
+                1
+              ],
+              "delete": [
+                1
+              ]
+            }
+          },
+          "readinglist": {
+            "en": "Reading List",
+            "de": "Leseliste",
+            "usage": "add TITLE AUTHOR | list | search QUERY | delete ID",
+            "web": true,
+            "actions": {
+              "add": [
+                2
+              ],
+              "list": [
+                0
+              ],
+              "search": [
+                1
+              ],
+              "delete": [
+                1
+              ]
+            }
+          },
+          "habits": {
+            "en": "Habit Tracker",
+            "de": "Gewohnheiten",
+            "usage": "add NAME DATE | list | search QUERY | delete ID",
+            "web": true,
+            "actions": {
+              "add": [
+                2
+              ],
+              "list": [
+                0
+              ],
+              "search": [
+                1
+              ],
+              "delete": [
+                1
+              ]
+            }
+          },
+          "tickets": {
+            "en": "Ticket Tracker",
+            "de": "Ticketverwaltung",
+            "usage": "add TITLE PRIORITY | list | search QUERY | delete ID",
+            "web": true,
+            "actions": {
+              "add": [
+                2
+              ],
+              "list": [
+                0
+              ],
+              "search": [
+                1
+              ],
+              "delete": [
+                1
+              ]
+            }
+          },
+          "workflow": {
+            "en": "Automation Studio",
+            "de": "Automatisierungsstudio",
+            "usage": "save NAME STEPS | list | run ID TEXT | delete ID",
+            "web": true,
+            "actions": {
+              "save": [
+                2
+              ],
+              "list": [
+                0
+              ],
+              "run": [
+                2
+              ],
+              "delete": [
+                1
+              ]
+            }
+          },
+          "plugin": {
+            "en": "Plugin Workbench",
+            "de": "Plugin-Werkstatt",
+            "usage": "validate MANIFEST | run MANIFEST TEXT",
+            "web": true,
+            "actions": {
+              "validate": [
+                1
+              ],
+              "run": [
+                2
+              ]
+            }
           }
         }
       JSON

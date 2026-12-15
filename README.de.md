@@ -68,3 +68,6 @@ ruby exe/cryo-software tasks list
 22 zusätzliche Programme, davon sechs mit SQLite; bestehende JSON-Daten bleiben unverändert.
 
 [Desktop GUI / Desktop-Oberfläche](apps/software-desktop/main.rb) · [V2 tests](test/software_v2_test.rb)
+
+## Software Suite V3 — 50 Ruby programs
+[50-tool catalogue / Katalog](docs/SOFTWARE-V3.md) · [Plugin SDK](lib/cryopg/software/plugin_sdk.rb) · [Automation Studio](software/workflow.rb)

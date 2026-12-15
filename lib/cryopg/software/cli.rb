@@ -34,7 +34,7 @@ module CryoPG
         parser.order!(args)
         if args.empty? || %w[help --help -h].include?(args.first)
           out.puts HELP
-          out.puts "V2 tools:"
+          out.puts "V2/V3 tools:"
           Registry::TOOLS.each { |id, meta| out.puts "  #{id} #{meta.fetch('usage')}" unless Registry::LEGACY.include?(id) }
           return 0
         end
