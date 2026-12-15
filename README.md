@@ -42,3 +42,22 @@ Status: source present; mark tests and external integrations successful only aft
 
 ## Release & verification / Freigabe und Prüfung
 [Frameworks](docs/FRAMEWORKS.md) · [Review checklist](docs/REVIEW.md) · [Release gates](docs/RELEASE.md) · [GraphQL](apps/graphql/config.ru) · [CI](.github/workflows/ci.yml)
+
+## Ruby Software Suite
+[![Software Suite](assets/icons/software.svg)](docs/SOFTWARE.md)
+
+Eight standalone tools with persistent local storage, JSON output and tests.
+
+- [Task Manager](software/tasks.rb)
+- [Notes Manager](software/notes.rb)
+- [Inventory Manager](software/inventory.rb)
+- [Budget Ledger](software/budget.rb)
+- [File Integrity Monitor](software/integrity.rb)
+- [CSV Report Generator](software/csv.rb)
+- [Log Analyzer](software/logs.rb)
+- [Subnet Calculator](software/subnet.rb)
+
+```sh
+ruby exe/cryo-software help
+ruby exe/cryo-software tasks list
+```

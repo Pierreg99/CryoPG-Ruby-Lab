@@ -1,0 +1,3 @@
+#!/usr/bin/env ruby
+require_relative "../lib/cryopg/software/cli"
+exit CryoPG::Software::CLI.run(ARGV)

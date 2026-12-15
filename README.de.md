@@ -42,3 +42,22 @@ Status: Quellcode vorhanden; Tests und externe Integrationen erst nach nachgewie
 
 ## Release & verification / Freigabe und Prüfung
 [Frameworks](docs/FRAMEWORKS.md) · [Review checklist](docs/REVIEW.md) · [Release gates](docs/RELEASE.md) · [GraphQL](apps/graphql/config.ru) · [CI](.github/workflows/ci.yml)
+
+## Ruby Software Suite
+[![Software Suite](assets/icons/software.svg)](docs/SOFTWARE.md)
+
+Acht eigenständige Programme mit lokaler Datenhaltung, JSON-Ausgabe und Tests.
+
+- [Aufgabenmanager](software/tasks.rb)
+- [Notizverwaltung](software/notes.rb)
+- [Lagerverwaltung](software/inventory.rb)
+- [Haushaltsbuch](software/budget.rb)
+- [Dateiintegritätsprüfung](software/integrity.rb)
+- [CSV-Berichtsgenerator](software/csv.rb)
+- [Log-Analyse](software/logs.rb)
+- [Subnetzrechner](software/subnet.rb)
+
+```sh
+ruby exe/cryo-software help
+ruby exe/cryo-software tasks list
+```
