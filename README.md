@@ -61,3 +61,10 @@ Eight standalone tools with persistent local storage, JSON output and tests.
 ruby exe/cryo-software help
 ruby exe/cryo-software tasks list
 ```
+
+## Software Suite V2 — 30 Ruby tools
+[Software catalogue / Programmkatalog](docs/SOFTWARE-V2.md) · [Web Studio](apps/software-studio/config.ru)
+
+22 additional tools, six backed by SQLite; existing JSON data remains unchanged.
+
+[Desktop GUI / Desktop-Oberfläche](apps/software-desktop/main.rb) · [V2 tests](test/software_v2_test.rb)

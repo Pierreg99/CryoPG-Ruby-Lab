@@ -25,6 +25,8 @@ jobs:
       - run: ruby -Ilib test/advanced_test.rb
       - run: ruby -Ilib test/final_test.rb
       - run: ruby -Ilib test/software_test.rb
+      - run: ruby -Ilib test/software_v2_test.rb
+      - run: ruby -Ilib test/desktop_bridge_test.rb
       - run: ruby exe/cryo-software subnet inspect 192.0.2.0/24
       - run: ruby exe/cryo-ruby health
       - run: ruby apps/discord-bot/main.rb
@@ -53,6 +55,15 @@ jobs:
         run: cat Gemfile.lock
       - run: bundle exec ruby test/integration_contract.rb
       - run: bundle exec ruby test/channel_contract.rb
+      - run: bundle exec ruby test/sqlite_suite_contract.rb
+      - run: bundle exec ruby test/studio_contract.rb
+      - name: Native desktop smoke (Linux Xvfb)
+        run: |
+          if ! command -v wish >/dev/null || ! command -v xvfb-run >/dev/null || ! command -v xauth >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends tk xvfb xauth
+          fi
+          timeout 30s xvfb-run -a bundle exec ruby apps/software-desktop/main.rb --smoke
       - run: bundle exec ruby apps/cli/thor.rb health
       - run: bundle exec ruby scripts/coverage.rb
       - run: bundle exec ruby benchmarks/baseline.rb > benchmark.json
