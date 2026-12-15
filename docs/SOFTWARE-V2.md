@@ -60,3 +60,14 @@ bundle exec ruby test/sqlite_suite_contract.rb
 bundle exec ruby test/studio_contract.rb
 ```
 [Original software](SOFTWARE.md) · [Registry](../lib/cryopg/software/registry.rb) · [CI](../.github/workflows/ci.yml)
+
+## Desktop GUI / Desktop-Oberfläche
+
+```sh
+bundle exec ruby apps/software-desktop/main.rb
+```
+Requires Tcl/Tk's native wish executable on PATH (or set CRYO_WISH to its executable path). Ubuntu/Debian: install tk. macOS/Windows: install a compatible Tcl/Tk 8.6+ runtime and configure its wish executable. The native Tk frontend invokes the Ruby bridge with a fixed command and sends input only through stdin. All 30 tools are selectable; six SQLite tools require the existing bundle. The window is a shared command workbench, not 30 separately designed GUI applications. Long-running filesystem tasks execute synchronously. No installer is included.
+
+DE: Tcl/Tk installieren, Ruby-Launcher starten. Native Oberfläche mit Dropdown, drei Eingabefeldern und JSON-Ausgabe. Linux-Starttest unter Xvfb; Windows/macOS-GUI benötigen gesonderte Abnahme. Keine Shell-Ausführung aus Nutzereingaben.
+
+[Desktop launcher](../apps/software-desktop/main.rb) · [Bridge test](../test/desktop_bridge_test.rb)

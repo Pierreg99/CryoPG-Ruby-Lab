@@ -66,3 +66,5 @@ ruby exe/cryo-software tasks list
 [Software catalogue / Programmkatalog](docs/SOFTWARE-V2.md) · [Web Studio](apps/software-studio/config.ru)
 
 22 zusätzliche Programme, davon sechs mit SQLite; bestehende JSON-Daten bleiben unverändert.
+
+[Desktop GUI / Desktop-Oberfläche](apps/software-desktop/main.rb) · [V2 tests](test/software_v2_test.rb)

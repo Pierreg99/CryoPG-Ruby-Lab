@@ -69,13 +69,14 @@ module CryoPG
           date = Date.iso8601(a).iso8601
           rows(kind).select { |r| !r.fetch("done") && r.fetch("date") <= date }
         when "done"
+          row = nil
           @db.transaction do
             row = rows(kind).find { |r| r["id"] == a }
             raise ArgumentError, "unknown record ID" unless row
             row["done"] = true
             @db.execute("UPDATE records SET payload = ? WHERE kind = ? AND id = ?", [JSON.generate(row.reject { |k, _| k == "id" }), kind, a])
-            row
           end
+          row
         else raise ArgumentError, "unknown database action"
         end
       end
