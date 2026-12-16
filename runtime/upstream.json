@@ -1,0 +1,10 @@
+{
+  "name": "CRuby",
+  "version": "3.4.13",
+  "archive": "https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.gz",
+  "sha256": "d0d3bf3dd8c224a3c3b7ecd816a0f1b2cbcf4f87b5afcbdbe91d3fef177f351a",
+  "release": "https://www.ruby-lang.org/en/news/2026/11/18/ruby-3-4-13-released/",
+  "license": "Ruby OR BSD-2-Clause",
+  "distribution": "RUBY-OM ULTRA",
+  "revision": 2
+}

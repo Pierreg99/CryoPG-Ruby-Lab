@@ -73,3 +73,8 @@ ruby exe/cryo-software tasks list
 [50-tool catalogue / Katalog](docs/SOFTWARE-V3.md) · [Plugin SDK](lib/cryopg/software/plugin_sdk.rb) · [Automation Studio](software/workflow.rb)
 
 [Desktop and Web dashboard](docs/SOFTWARE-V3.md) · [Windows / Linux / macOS installers](docs/INSTALLERS-V3.md)
+
+## RUBY-OM ULTRA — native runtime distribution
+[Runtime / Laufzeit](docs/OM-ULTRA.md) · [100 phases](docs/OM-ULTRA-ROADMAP.md) · [Source overlay](runtime/patch.rb)
+
+Pinned CRuby source, native OM identity and SDK, upstream YJIT build and compatibility gates. Source present; native build acceptance requires observed CI.
