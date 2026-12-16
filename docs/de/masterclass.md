@@ -82,3 +82,7 @@ ruby examples/advanced.rb
 ruby -Ilib test/advanced_test.rb
 bundle exec ruby examples/active_record.rb
 ```
+
+
+## RUBY-OM Compiler-Engineering-Labor
+Lies die [Grammatik und den IR-Vertrag](../OM-ULTRA-WAVE-03.md). Kompiliere das Beispiel mit `ruby runtime/frontend/omc.rb runtime/frontend/example.om.rb` und untersuche Operatorrangfolge, Bytepositionen und Stacktiefe. Prüfe eine undefinierte Variable (Exit 2) und führe `ruby runtime/test/frontend_test.rb` aus. Übung: neue Grammatikregeln nur mit dokumentierter Rangfolge, exaktem IR-Test und Negativtest ergänzen. Ein Frontend ist noch keine vollständige VM.

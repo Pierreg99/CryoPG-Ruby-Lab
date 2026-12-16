@@ -23,6 +23,7 @@ jobs:
       - run: gem install csv --no-document
       - name: Syntax check
         run: ruby scripts/check_ruby_syntax.rb
+      - run: ruby runtime/test/frontend_test.rb
       - run: ruby -Ilib test/core_test.rb
       - run: ruby -Ilib test/advanced_test.rb
       - run: ruby -Ilib test/final_test.rb

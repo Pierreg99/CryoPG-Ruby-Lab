@@ -82,3 +82,7 @@ ruby examples/advanced.rb
 ruby -Ilib test/advanced_test.rb
 bundle exec ruby examples/active_record.rb
 ```
+
+
+## RUBY-OM compiler engineering lab
+Read the [Wave 03 grammar and IR contract](../OM-ULTRA-WAVE-03.md). Compile the sample with `ruby runtime/frontend/omc.rb runtime/frontend/example.om.rb`, inspect AST precedence, byte offsets and stack depth. Change the sample to an undefined local and verify exit 2; then run `ruby runtime/test/frontend_test.rb`. Exercise: extend the grammar only with a documented precedence rule, exact IR fixture and negative regression. A compiler frontend is not a complete VM.
