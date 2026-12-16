@@ -21,11 +21,14 @@ jobs:
           ruby-version: ${{ matrix.ruby }}
       - run: gem install minitest -v '~> 5.25' --no-document
       - run: gem install csv --no-document
+      - name: Syntax check
+        run: ruby scripts/check_ruby_syntax.rb
       - run: ruby -Ilib test/core_test.rb
       - run: ruby -Ilib test/advanced_test.rb
       - run: ruby -Ilib test/final_test.rb
       - run: ruby -Ilib test/software_test.rb
       - run: ruby -Ilib test/software_v2_test.rb
+      - run: ruby -Ilib test/software_v3_test.rb
       - run: ruby -Ilib test/desktop_bridge_test.rb
       - run: ruby exe/cryo-software subnet inspect 192.0.2.0/24
       - run: ruby exe/cryo-ruby health
@@ -56,7 +59,9 @@ jobs:
       - run: bundle exec ruby test/integration_contract.rb
       - run: bundle exec ruby test/channel_contract.rb
       - run: bundle exec ruby test/sqlite_suite_contract.rb
+      - run: bundle exec ruby test/sqlite_v3_contract.rb
       - run: bundle exec ruby test/studio_contract.rb
+      - run: bundle exec ruby test/gui_v3_contract.rb
       - name: Native desktop smoke (Linux Xvfb)
         run: |
           if ! command -v wish >/dev/null || ! command -v xvfb-run >/dev/null || ! command -v xauth >/dev/null; then
@@ -96,6 +101,47 @@ jobs:
             *.gem.sig
             *.gem.pub
             *.gem.sha256
+  installers:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: linux
+          - os: windows-latest
+            platform: windows
+          - os: macos-latest
+            platform: macos
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - run: gem install csv --no-document
+      - run: ruby scripts/package_suite.rb ${{ matrix.platform }}
+      - run: mkdir extracted-suite
+      - run: tar -xzf dist/cryopg-ruby-suite-v3-${{ matrix.platform }}.tar.gz -C extracted-suite
+      - name: Install Linux package
+        if: matrix.platform == 'linux'
+        run: sh extracted-suite/cryopg-ruby-suite-v3/packaging/install-linux.sh installed-suite
+      - name: Install macOS package
+        if: matrix.platform == 'macos'
+        run: sh extracted-suite/cryopg-ruby-suite-v3/packaging/install-macos.sh installed-suite
+      - name: Install Windows package
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: ./extracted-suite/cryopg-ruby-suite-v3/packaging/install-windows.ps1 -Prefix installed-suite
+      - run: ruby installed-suite/exe/cryo-software hex encode Ruby
+      - run: ruby installed-suite/exe/cryo-software tasks list
+        env:
+          CRYO_DATA_DIR: installer-test-data
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cryopg-ruby-suite-v3-${{ matrix.platform }}
+          path: |
+            dist/*.tar.gz
+            dist/*.sha256
   docs:
     runs-on: ubuntu-latest
     steps:

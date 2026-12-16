@@ -1,0 +1,9 @@
+{
+  "sdk": 1,
+  "id": "normalize_text",
+  "steps": [
+    "trim",
+    "lower",
+    "unique-lines"
+  ]
+}

@@ -5,11 +5,13 @@ require "fileutils"
 require "securerandom"
 require "time"
 require_relative "catalog"
+require_relative "migrations"
+require_relative "plugin_sdk"
 
 module CryoPG
   module Software
     class SQLiteTools
-      KINDS = %w[contacts bookmarks snippets journal timetracker reminders].freeze
+      KINDS = %w[contacts bookmarks snippets journal timetracker reminders projects readinglist habits tickets workflow].freeze
       def initialize(dir)
         require "sqlite3"
         FileUtils.mkdir_p(dir, mode: 0700)
@@ -17,8 +19,10 @@ module CryoPG
         File.open(path, File::WRONLY | File::CREAT, 0600) {}
         @db = SQLite3::Database.new(path)
         @db.busy_timeout = 5000
-        @db.execute("CREATE TABLE IF NOT EXISTS records (kind TEXT NOT NULL, id TEXT PRIMARY KEY, payload TEXT NOT NULL, created_at TEXT NOT NULL)")
-        @db.execute("CREATE INDEX IF NOT EXISTS records_kind ON records(kind, created_at)")
+        Migrations.apply(@db)
+      rescue StandardError
+        @db&.close
+        raise
       end
       def close = @db.close
       def rows(kind)
@@ -42,6 +46,16 @@ module CryoPG
           raise ArgumentError, "minutes must be 1..1440" unless minutes.between?(1, 1440)
           {"project"=>a, "minutes"=>minutes}
         when "reminders" then {"title"=>a, "date"=>Date.iso8601(b).iso8601, "done"=>false}
+        when "projects"
+          raise ArgumentError, "status: planned, active or done" unless %w[planned active done].include?(b)
+          {"name"=>a,"status"=>b}
+        when "readinglist" then {"title"=>a,"author"=>Catalog.text(b,"author")}
+        when "habits" then {"name"=>a,"date"=>Date.iso8601(b).iso8601}
+        when "tickets"
+          raise ArgumentError, "priority: low, normal or high" unless %w[low normal high].include?(b)
+          {"title"=>a,"priority"=>b}
+        when "workflow"
+          {"name"=>a,"steps"=>PluginSDK.steps(b.split(","))}
         end
         id = SecureRandom.uuid
         @db.execute("INSERT INTO records(kind,id,payload,created_at) VALUES(?,?,?,?)", [kind, id, JSON.generate(payload), Time.now.utc.iso8601(6)])
@@ -53,7 +67,13 @@ module CryoPG
         raise ArgumentError, "unknown kind" unless KINDS.include?(kind)
         a, b = args
         case action
-        when "add" then add(kind, a, b)
+        when "add", "save" then add(kind, a, b)
+        when "run"
+          row = rows(kind).find { |r| r["id"] == a }
+          raise ArgumentError, "unknown workflow ID" unless row
+          result = PluginSDK.execute(row.fetch("steps"), b)
+          @db.execute("INSERT INTO workflow_runs(id,workflow_id,status,created_at) VALUES(?,?,?,?)", [SecureRandom.uuid,a,"ok",Time.now.utc.iso8601(6)])
+          result.merge("workflow_id"=>a)
         when "list" then rows(kind)
         when "search"
           term = Catalog.text(a, "query").downcase

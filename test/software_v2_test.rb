@@ -14,7 +14,7 @@ class SoftwareV2Test < Minitest::Test
     expected == 0 ? JSON.parse(out.string) : err.string
   end
   def test_registry
-    assert_equal 30, CryoPG::Software::Registry::TOOLS.size
+    assert_equal 50, CryoPG::Software::Registry::TOOLS.size
     CryoPG::Software::Registry::TOOLS.each_key { |name| assert File.file?(File.expand_path("../software/#{name}.rb", __dir__)) }
   end
   def test_json
