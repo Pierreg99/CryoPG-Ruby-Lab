@@ -1,6 +1,6 @@
 ![CryoPG Ruby Lab](assets/icons/banner.svg)
 
-# CryoPG Ruby Lab
+# RUBY-OM ULTRA · CryoPG Ruby Lab
 
 Ruby-Engineering-Labor mit 12 Bereichen, ausführbaren Demos und einem 100-Phasen-Plan.
 
@@ -73,3 +73,13 @@ ruby exe/cryo-software tasks list
 [50-tool catalogue / Katalog](docs/SOFTWARE-V3.md) · [Plugin SDK](lib/cryopg/software/plugin_sdk.rb) · [Automation Studio](software/workflow.rb)
 
 [Desktop and Web dashboard](docs/SOFTWARE-V3.md) · [Windows / Linux / macOS installers](docs/INSTALLERS-V3.md)
+
+## RUBY-OM ULTRA — native runtime distribution
+[Runtime / Laufzeit](docs/OM-ULTRA.md) · [100 phases](docs/OM-ULTRA-ROADMAP.md) · [Source overlay](runtime/patch.rb)
+
+Pinned CRuby source, native OM identity and SDK, upstream YJIT build and compatibility gates. Source present; native build acceptance requires observed CI.
+
+## Wave 03 — eigenständiges Compiler-Frontend
+[![Compiler-Frontend](assets/icons/om-compiler.svg)](docs/OM-ULTRA-WAVE-03.md)
+
+Eigener Lexer, Pratt-Parser, AST mit Quellpositionen und geprüfte Stack-IR für eine begrenzte Ruby-Teilmenge. CRuby-Distribution und 50 Programme bleiben separat erhalten. [Compiler](runtime/frontend/omc.rb) · [Regressionstests](runtime/test/frontend_test.rb).

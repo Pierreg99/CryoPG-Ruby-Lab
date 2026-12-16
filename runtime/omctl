@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+set -eu
+bin=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec "$bin/ruby" "$bin/../share/ruby-om/omctl.rb" "$@"
